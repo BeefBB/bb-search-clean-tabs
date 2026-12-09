@@ -1,0 +1,14 @@
+/* 優先透過 Bing 的分頁 ID 隱藏, 避免載入時短暫閃現 */
+#b-scopeListItem-copilotsearch,
+#b-scopeListItem-conv,
+#b-scopeListItem-video,
+#b-scopeListItem-local,
+#b-scopeListItem-news,
+#b-scopeListItem-menu #b-scopeListItem-flights {
+  display: none !important;
+}
+
+/* 工具可用並移到導覽列後, 才隱藏更多 */
+:is(#b-scopeList, nav.b_scopebar > ul):has(> #scope_tools_wrapper:not(.b_hide)) > #b-scopeListItem-menu {
+  display: none !important;
+}
