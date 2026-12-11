@@ -7,5 +7,6 @@ const defaultSettings = Object.freeze({
   hideNews: true,
   hideFlights: true,
   showTools: true,
+  moveFlights: false,
   moveTools: true
 });

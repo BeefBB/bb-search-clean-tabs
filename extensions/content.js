@@ -9,7 +9,7 @@
     hideNews: ["新聞", "新闻", "news"]
   };
 
-  function updateSearchNav(hiddenLabels, moveTools) {
+  function updateSearchNav(hiddenLabels, settings) {
     const navLists = document.querySelectorAll("#b-scopeList, nav.b_scopebar > ul");
 
     for (const list of navLists) {
@@ -24,15 +24,18 @@
         }
       }
 
-      if (!moveTools) continue;
-
       const menu = list.querySelector(":scope > #b-scopeListItem-menu");
-      const tools = menu?.querySelector("#scope_tools_wrapper");
+      if (!menu) continue;
+
+      // 搬移原有節點, 保留 Bing 綁定的點擊事件
+      const tools = settings.moveTools && menu.querySelector("#scope_tools_wrapper");
       if (tools) {
-        // 搬移原有節點, 保留 Bing 綁定的點擊事件
         const images = list.querySelector(":scope > #b-scopeListItem-images");
         list.insertBefore(tools, images ? images.nextElementSibling : menu);
       }
+
+      const flights = settings.moveFlights && !settings.hideFlights && menu.querySelector("#b-scopeListItem-flights");
+      if (flights) list.insertBefore(flights, menu);
     }
   }
 
@@ -55,7 +58,7 @@
 
       requestAnimationFrame(() => {
         scheduled = false;
-        updateSearchNav(hiddenLabels, settings.moveTools);
+        updateSearchNav(hiddenLabels, settings);
       });
     });
 
@@ -64,7 +67,7 @@
       subtree: true
     });
 
-    updateSearchNav(hiddenLabels, settings.moveTools);
+    updateSearchNav(hiddenLabels, settings);
   }
 
   if (document.documentElement) {
