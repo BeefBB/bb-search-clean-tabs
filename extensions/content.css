@@ -1,16 +1,16 @@
-/* 優先透過 Bing 的分頁 ID 隱藏, 避免載入時短暫閃現 */
-:root:not([data-bb-disabled-options~="hideAi"]) :is(#b-scopeListItem-copilotsearch, #b-scopeListItem-conv),
-:root:not([data-bb-disabled-options~="hideVideos"]) #b-scopeListItem-video,
-:root:not([data-bb-disabled-options~="hideMaps"]) #b-scopeListItem-local,
-:root:not([data-bb-disabled-options~="hideNews"]) #b-scopeListItem-news,
-:root:not([data-bb-disabled-options~="hideFlights"]) #b-scopeListItem-menu #b-scopeListItem-flights,
+/* 啟用後直接透過 Bing 的分頁 ID 隱藏 */
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideAi"]) :is(#b-scopeListItem-copilotsearch, #b-scopeListItem-conv),
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideVideos"]) #b-scopeListItem-video,
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideMaps"]) #b-scopeListItem-local,
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideNews"]) #b-scopeListItem-news,
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideFlights"]) #b-scopeListItem-menu #b-scopeListItem-flights,
 :root[data-bb-disabled-options~="showImages"] #b-scopeListItem-images,
 :root[data-bb-disabled-options~="showTools"] #scope_tools_wrapper {
   display: none !important;
 }
 
 /* 工具移出後才隱藏更多, 顯示航班時仍保留入口 */
-:root:not([data-bb-disabled-options~="moveTools"], [data-bb-disabled-options~="hideFlights"])
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="moveTools"], [data-bb-disabled-options~="hideFlights"])
   :is(#b-scopeList, nav.b_scopebar > ul):has(> #scope_tools_wrapper:not(.b_hide)) > #b-scopeListItem-menu {
   display: none !important;
 }

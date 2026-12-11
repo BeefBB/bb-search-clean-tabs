@@ -40,6 +40,13 @@ label {
   cursor: pointer;
 }
 
+.activation {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
 .tools {
   margin-top: 6px;
   padding-top: 6px;

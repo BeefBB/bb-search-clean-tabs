@@ -39,6 +39,8 @@
 
   async function start() {
     const settings = await chrome.storage.local.get(defaultSettings).catch(() => defaultSettings);
+    if (!settings.enabled) return;
+
     const disabledOptions = Object.keys(defaultSettings).filter(option => !settings[option]);
     document.documentElement.setAttribute("data-bb-disabled-options", disabledOptions.join(" "));
 
