@@ -1,12 +1,12 @@
 const defaultSettings = Object.freeze({
   enabled: true,
   hideAi: true,
-  showImages: true,
+  hideImages: false,
   hideVideos: true,
   hideMaps: true,
   hideNews: true,
   hideFlights: true,
-  showTools: true,
+  hideTools: false,
   moveFlights: false,
   moveTools: true
 });

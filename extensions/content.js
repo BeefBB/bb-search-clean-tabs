@@ -4,27 +4,30 @@
   // 文字比對作為備援
   const labelsByOption = {
     hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
+    hideImages: ["圖片", "图片", "image", "images"],
     hideVideos: ["影片", "視頻", "视频", "video", "videos"],
     hideMaps: ["地圖", "地图", "map", "maps"],
-    hideNews: ["新聞", "新闻", "news"]
+    hideNews: ["新聞", "新闻", "news"],
+    hideFlights: ["航班", "flight", "flights"],
+    hideTools: ["工具", "tools"]
   };
 
   function updateSearchNav(hiddenLabels, settings) {
     const navLists = document.querySelectorAll("#b-scopeList, nav.b_scopebar > ul");
 
     for (const list of navLists) {
-      for (const item of list.children) {
-        if (item.tagName !== "LI") continue;
+      const menu = list.querySelector(":scope > #b-scopeListItem-menu");
+      const links = list.querySelectorAll(":scope > li > :is(a, button), :scope > #b-scopeListItem-menu :is(a, button)");
 
-        const link = item.querySelector(":scope > a, :scope > button");
-        const label = link?.textContent.replace(/\s+/g, "").toLowerCase() ?? "";
+      for (const link of links) {
+        const label = link.textContent.replace(/\s+/g, "").toLowerCase();
+        if (!hiddenLabels.has(label)) continue;
 
-        if (hiddenLabels.has(label)) {
-          item.style.setProperty("display", "none", "important");
-        }
+        const item = link.closest("li");
+        const target = item && item !== menu ? item : link;
+        target.style.setProperty("display", "none", "important");
       }
 
-      const menu = list.querySelector(":scope > #b-scopeListItem-menu");
       if (!menu) continue;
 
       // 搬移原有節點, 保留 Bing 綁定的點擊事件
