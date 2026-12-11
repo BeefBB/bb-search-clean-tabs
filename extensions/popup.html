@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>BB 乾淨搜尋選項</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <form>
+    <fieldset disabled>
+      <legend>顯示分頁</legend>
+      <label>圖片 <input type="checkbox" role="switch" name="showImages"></label>
+      <label>工具 <input type="checkbox" role="switch" name="showTools"></label>
+      <label>AI 模式 <input type="checkbox" role="switch" name="hideAi"></label>
+      <label>WEB <input type="checkbox" role="switch" name="hideWeb"></label>
+      <label>影片 <input type="checkbox" role="switch" name="hideVideos"></label>
+      <label>地圖 <input type="checkbox" role="switch" name="hideMaps"></label>
+      <label>新聞 <input type="checkbox" role="switch" name="hideNews"></label>
+      <label>航班 <input type="checkbox" role="switch" name="hideFlights"></label>
+    </fieldset>
+    <fieldset class="tools" disabled>
+      <label>移動 "工具" 到外側 <input type="checkbox" role="switch" name="moveTools"></label>
+    </fieldset>
+  </form>
+  <p>重新整理 Bing 頁面後套用</p>
+  <p id="status" role="alert" hidden></p>
+</body>
+</html>

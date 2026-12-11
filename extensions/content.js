@@ -1,25 +1,16 @@
 (() => {
   "use strict";
 
-  // 隱藏搜尋導覽列上指定的分頁
-  const hiddenIds = new Set([
-    "b-scopeListItem-copilotsearch",
-    "b-scopeListItem-conv",
-    "b-scopeListItem-video",
-    "b-scopeListItem-local",
-    "b-scopeListItem-news"
-  ]);
-
   // 文字比對作為備援, 特別是沒有固定 ID 的 "WEB" 分頁
-  const hiddenLabels = new Set([
-    "ai模式", "aimode", "copilot", "copilotsearch",
-    "web", "網頁", "网页",
-    "影片", "視頻", "视频", "video", "videos",
-    "地圖", "地图", "map", "maps",
-    "新聞", "新闻", "news"
-  ]);
+  const labelsByOption = {
+    hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
+    hideWeb: ["web", "網頁", "网页"],
+    hideVideos: ["影片", "視頻", "视频", "video", "videos"],
+    hideMaps: ["地圖", "地图", "map", "maps"],
+    hideNews: ["新聞", "新闻", "news"]
+  };
 
-  function updateSearchNav() {
+  function updateSearchNav(hiddenLabels, moveTools) {
     const navLists = document.querySelectorAll("#b-scopeList, nav.b_scopebar > ul");
 
     for (const list of navLists) {
@@ -29,10 +20,12 @@
         const link = item.querySelector(":scope > a, :scope > button");
         const label = link?.textContent.replace(/\s+/g, "").toLowerCase() ?? "";
 
-        if (hiddenIds.has(item.id) || hiddenLabels.has(label)) {
+        if (hiddenLabels.has(label)) {
           item.style.setProperty("display", "none", "important");
         }
       }
+
+      if (!moveTools) continue;
 
       const menu = list.querySelector(":scope > #b-scopeListItem-menu");
       const tools = menu?.querySelector("#scope_tools_wrapper");
@@ -44,7 +37,14 @@
     }
   }
 
-  function start() {
+  async function start() {
+    const settings = await chrome.storage.local.get(defaultSettings).catch(() => defaultSettings);
+    const disabledOptions = Object.keys(defaultSettings).filter(option => !settings[option]);
+    document.documentElement.setAttribute("data-bb-disabled-options", disabledOptions.join(" "));
+
+    const hiddenLabels = new Set(
+      Object.entries(labelsByOption).flatMap(([option, labels]) => settings[option] ? labels : [])
+    );
     let scheduled = false;
 
     // Bing 若重新產生導覽列, 也再次套用規則
@@ -54,7 +54,7 @@
 
       requestAnimationFrame(() => {
         scheduled = false;
-        updateSearchNav();
+        updateSearchNav(hiddenLabels, settings.moveTools);
       });
     });
 
@@ -63,7 +63,7 @@
       subtree: true
     });
 
-    updateSearchNav();
+    updateSearchNav(hiddenLabels, settings.moveTools);
   }
 
   if (document.documentElement) {

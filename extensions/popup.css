@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#12655d, #8ed8c9);
+  --muted: light-dark(#526461, #adbfbb);
+  --line: light-dark(#dce6e3, #374844);
+  --surface: light-dark(#fcfefd, #182220);
+  --ink: light-dark(#192c28, #edf6f3);
+  --error: light-dark(#a12b23, #ffaca5);
+  background: var(--surface);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+body {
+  width: 264px;
+  margin: 0;
+  padding: 16px;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  cursor: pointer;
+}
+
+.tools {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  flex: 0 0 34px;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+  color: var(--muted);
+  cursor: inherit;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+input[type="checkbox"]:checked {
+  justify-items: end;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.55;
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+
+p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#status {
+  color: var(--error);
+}

@@ -2,7 +2,12 @@
   "manifest_version": 3,
   "name": "BB 乾淨搜尋選項",
   "version": "1.0.0",
-  "description": "隱藏 Bing 搜尋結果下方 \"AI 模式, WEB, 影片, 地圖, 新聞, 航班\" 分頁. 並移動 \"工具\" 至 \"圖片\" 旁邊",
+  "description": "隱藏 Bing 搜尋結果下方各分頁",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "BB 乾淨搜尋選項",
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -10,7 +15,7 @@
         "https://bing.com/*"
       ],
       "css": ["content.css"],
-      "js": ["content.js"],
+      "js": ["settings.js", "content.js"],
       "run_at": "document_start"
     }
   ]
