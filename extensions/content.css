@@ -1,10 +1,10 @@
 /* 啟用後直接透過 Bing 的分頁 ID 隱藏 */
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideAi"]) :is(#b-scopeListItem-copilotsearch, #b-scopeListItem-conv),
+:root[data-bb-disabled-options~="showImages"] #b-scopeListItem-images,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideVideos"]) #b-scopeListItem-video,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideMaps"]) #b-scopeListItem-local,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideNews"]) #b-scopeListItem-news,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideFlights"]) #b-scopeListItem-menu #b-scopeListItem-flights,
-:root[data-bb-disabled-options~="showImages"] #b-scopeListItem-images,
 :root[data-bb-disabled-options~="showTools"] #scope_tools_wrapper {
   display: none !important;
 }

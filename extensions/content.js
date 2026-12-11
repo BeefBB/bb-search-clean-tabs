@@ -1,10 +1,9 @@
 (() => {
   "use strict";
 
-  // 文字比對作為備援, 特別是沒有固定 ID 的 "WEB" 分頁
+  // 文字比對作為備援
   const labelsByOption = {
     hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
-    hideWeb: ["web", "網頁", "网页"],
     hideVideos: ["影片", "視頻", "视频", "video", "videos"],
     hideMaps: ["地圖", "地图", "map", "maps"],
     hideNews: ["新聞", "新闻", "news"]
