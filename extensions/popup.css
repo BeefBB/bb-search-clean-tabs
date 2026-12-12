@@ -1,10 +1,11 @@
 :root {
   color-scheme: light dark;
-  --accent: light-dark(#12655d, #8ed8c9);
-  --muted: light-dark(#526461, #adbfbb);
-  --line: light-dark(#dce6e3, #374844);
-  --surface: light-dark(#fcfefd, #182220);
-  --ink: light-dark(#192c28, #edf6f3);
+  --accent: #f98e2c;
+  --accent-outline: light-dark(#ad5100, var(--accent));
+  --muted: light-dark(#715943, #cfb9a5);
+  --line: light-dark(#efddcd, #513c2d);
+  --surface: light-dark(#fffcf9, #241b14);
+  --ink: light-dark(#342314, #fff3e7);
   --error: light-dark(#a12b23, #ffaca5);
   background: var(--surface);
   color: var(--ink);
@@ -103,13 +104,13 @@ input[type="checkbox"]::before {
 
 input[type="checkbox"]:checked {
   justify-items: end;
-  border-color: var(--accent);
+  border-color: var(--accent-outline);
   background: var(--accent);
-  color: var(--surface);
+  color: light-dark(var(--ink), var(--surface));
 }
 
 input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-outline);
   outline-offset: 2px;
 }
 
