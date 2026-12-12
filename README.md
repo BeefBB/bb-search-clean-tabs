@@ -2,6 +2,8 @@
 
 在 Edge / Chrome 自訂 Bing 和 Google 搜尋結果頁的分頁, 使用 Manifest V3.
 
+[隱私權政策](PRIVACY.md)
+
 ## 安裝
 
 1. 在 Edge 開啟 `edge://extensions/`, 或在 Chrome 開啟 `chrome://extensions/`
