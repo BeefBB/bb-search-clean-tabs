@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BB 乾淨搜尋選項",
   "version": "1.0.0",
-  "description": "隱藏 Bing 搜尋結果下方各分頁",
+  "description": "自訂 Bing 和 Google 搜尋分頁的顯示方式與位置",
   "permissions": ["storage"],
   "action": {
     "default_title": "BB 乾淨搜尋選項",
@@ -15,7 +15,18 @@
         "https://bing.com/*"
       ],
       "css": ["content.css"],
-      "js": ["settings.js", "content.js"],
+      "js": ["settings.js", "content.js", "bing.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://google.com/search*",
+        "https://www.google.com.tw/search*",
+        "https://google.com.tw/search*"
+      ],
+      "css": ["content.css"],
+      "js": ["settings.js", "content.js", "google.js"],
       "run_at": "document_start"
     }
   ]

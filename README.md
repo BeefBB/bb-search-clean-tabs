@@ -1,19 +1,26 @@
 # BB 乾淨搜尋選項
 
-Edge / Chrome Manifest V3 擴充功能:\
-改動 Bing 搜尋結果下方分頁.
+在 Edge / Chrome 自訂 Bing 和 Google 搜尋結果頁的分頁, 使用 Manifest V3.
 
 ## 安裝
 
-1. 在 Microsoft Edge 開啟 `edge://extensions/`
+1. 在 Edge 開啟 `edge://extensions/`, 或在 Chrome 開啟 `chrome://extensions/`
 2. 啟用 "開發人員模式"
 3. 點 "載入解壓縮", 選取 `extensions` 資料夾
-4. 重新整理 Bing 搜尋結果頁
+4. 重新整理 Bing 或 Google 搜尋結果頁
+
+## 設定
+
+Bing 和 Google 共用一套設定. 點工具列的擴充功能圖示調整後, 重新整理搜尋結果頁即可套用.
+
+- **隱藏** 會隱藏分頁, 包含 "更多" 內的項目
+- **顯示** 會保留分頁原本的位置
+- **外移** 會將分頁從 "更多" 移到主列, 已經在主列的分頁維持原位
 
 ## 檔案
 
-- `manifest.json`: 只在 Bing 網站載入擴充功能
-- `content.css`: 使用已知的 Bing 導覽列 ID 直接隱藏常見分頁
-- `content.js`: 依照分頁文字補足其他項目, 將指定分頁移出 "更多" 並處理動態更新
-- `popup.html` / `popup.css` / `popup.js`: 工具列設定面板
-- `settings.js`: 面板和搜尋結果頁共用的預設設定
+- `manifest.json` 依網站載入對應的腳本, 支援 Bing 和 Google (`google.com` / `google.com.tw`) 搜尋
+- `settings.js` 定義分頁名稱, 可用選項, 預設值
+- `content.js` / `content.css` 套用顯示與外移規則, 監聽頁面更新
+- `bing.js` / `google.js` 辨識各網站的主列與 "更多" 選單
+- `popup.html` / `popup.css` / `popup.js` 依分頁定義產生工具列設定面板

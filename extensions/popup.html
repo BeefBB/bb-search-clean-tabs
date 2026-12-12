@@ -9,28 +9,18 @@
 </head>
 <body>
   <form>
-    <fieldset class="activation" disabled>
-      <label>啟用 <input type="checkbox" role="switch" name="enabled"></label>
-    </fieldset>
     <fieldset disabled>
-      <legend>顯示分頁</legend>
-      <label>AI 模式 <input type="checkbox" role="switch" name="hideAi"></label>
-      <label>Web <input type="checkbox" role="switch" name="hideWeb"></label>
-      <label>圖片 <input type="checkbox" role="switch" name="hideImages"></label>
-      <label>影片 <input type="checkbox" role="switch" name="hideVideos"></label>
-      <label>地圖 <input type="checkbox" role="switch" name="hideMaps"></label>
-      <label>新聞 <input type="checkbox" role="switch" name="hideNews"></label>
-      <label>購物 <input type="checkbox" role="switch" name="hideShopping"></label>
-      <label>航班 <input type="checkbox" role="switch" name="hideFlights"></label>
-      <label>工具 <input type="checkbox" role="switch" name="hideTools"></label>
-    </fieldset>
-    <fieldset class="tab-placement" disabled>
-      <label>移動 "購物" 到外側 <input type="checkbox" role="switch" name="moveShopping"></label>
-      <label>移動 "航班" 到外側 <input type="checkbox" role="switch" name="moveFlights"></label>
-      <label>移動 "工具" 到外側 <input type="checkbox" role="switch" name="moveTools"></label>
+      <label class="activation">啟用 <input type="checkbox" role="switch" name="enabled"></label>
+      <table>
+        <thead>
+          <tr><th>搜尋分頁</th><th>隱藏</th><th>顯示</th><th>外移</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </fieldset>
   </form>
-  <p>重新整理 Bing 頁面後套用</p>
+  <p>"外移" 會將分頁從 "更多" 移到主列</p>
+  <p>重新整理 Bing 或 Google 搜尋頁後套用</p>
   <p id="status" role="alert" hidden></p>
 </body>
 </html>

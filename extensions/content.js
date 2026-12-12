@@ -1,90 +1,68 @@
-(() => {
-  "use strict";
+"use strict";
 
-  // 文字比對作為備援
-  const labelsByOption = {
-    hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
-    hideWeb: ["web", "網頁", "网页", "webmode", "網頁模式", "网页模式"],
-    hideImages: ["圖片", "图片", "image", "images"],
-    hideVideos: ["影片", "視頻", "视频", "video", "videos"],
-    hideMaps: ["地圖", "地图", "map", "maps"],
-    hideNews: ["新聞", "新闻", "news"],
-    hideShopping: ["購物", "购物", "shopping"],
-    hideFlights: ["航班", "flight", "flights"],
-    hideTools: ["工具", "tools"]
-  };
+function normalizeLabel(label) {
+  return label.replace(/\s+/g, "").toLowerCase();
+}
 
-  function updateSearchNav(hiddenLabels, settings) {
-    const navLists = document.querySelectorAll("#b-scopeList, nav.b_scopebar > ul");
+const tabByLabel = new Map();
+for (const [key, { label, aliases }] of Object.entries(tabOptions)) {
+  for (const name of [label, ...aliases]) {
+    tabByLabel.set(normalizeLabel(name), key);
+  }
+}
 
-    for (const list of navLists) {
-      const menu = list.querySelector(":scope > #b-scopeListItem-menu");
-      const links = list.querySelectorAll(":scope > li > :is(a, button), :scope > #b-scopeListItem-menu :is(a, button)");
+function applyTabs(settings, more, mainTabs, menuTabs) {
+  const outside = new Map();
+  for (const { key, item } of mainTabs) {
+    item.toggleAttribute("data-bb-hidden", settings[key] === "hide");
+    if (key) outside.set(key, item);
+  }
 
-      for (const link of links) {
-        const label = link.textContent.replace(/\s+/g, "").toLowerCase();
-        if (!hiddenLabels.has(label)) continue;
+  if (!more || !menuTabs) return;
 
-        const item = link.closest("li");
-        // "全部" 有時也會顯示為 "Web"
-        if (item?.id === "b-scopeListItem-web") continue;
+  const moving = new Map();
+  let empty = true;
+  for (const { key, item, row = item } of menuTabs) {
+    if (row.hidden) continue;
+    const mode = settings[key];
+    const hidden = mode === "hide" || mode === "move";
+    row.toggleAttribute("data-bb-hidden", hidden);
+    if (!hidden) empty = false;
+    if (mode === "move" && !outside.has(key)) moving.set(key, item);
+  }
 
-        const target = item && item !== menu ? item : link;
-        target.style.setProperty("display", "none", "important");
-      }
-
-      if (!menu) continue;
-
-      const tabs = [
-        settings.moveShopping && list.querySelector("#b-scopeListItem-shop"),
-        settings.moveFlights && list.querySelector("#b-scopeListItem-flights"),
-        settings.moveTools && list.querySelector("#scope_tools_wrapper")
-      ];
-
-      // 從 "更多" 往前排, 讓分批載入的分頁也能維持順序
-      let next = menu;
-      for (const tab of tabs.reverse()) {
-        if (!tab) continue;
-        if (menu.contains(tab)) list.insertBefore(tab, next);
-        if (tab.nextElementSibling === next) next = tab;
-      }
+  // 保留主列原有順序, 分批載入的分頁依設定順序插入
+  let next = more;
+  for (const key of Object.keys(tabOptions).reverse()) {
+    if (settings[key] !== "move") continue;
+    const item = moving.get(key) ?? outside.get(key);
+    if (moving.has(key)) {
+      item.removeAttribute("data-bb-hidden");
+      next.before(item);
     }
+    if (item?.nextElementSibling === next) next = item;
   }
+  more.toggleAttribute("data-bb-hidden", empty);
+}
 
-  async function start() {
-    const settings = await chrome.storage.local.get(defaultSettings).catch(() => defaultSettings);
-    if (!settings.enabled) return;
+async function startSearchNav(attributeFilter, update) {
+  const settings = await chrome.storage.local.get(defaultSettings).catch(() => defaultSettings);
+  if (!settings.enabled) return;
 
-    const disabledOptions = Object.keys(defaultSettings).filter(option => !settings[option]);
-    document.documentElement.setAttribute("data-bb-disabled-options", disabledOptions.join(" "));
-
-    const hiddenLabels = new Set(
-      Object.entries(labelsByOption).flatMap(([option, labels]) => settings[option] ? labels : [])
-    );
-    let scheduled = false;
-
-    // Bing 若重新產生導覽列, 也再次套用規則
-    const observer = new MutationObserver(() => {
-      if (scheduled) return;
-      scheduled = true;
-
-      requestAnimationFrame(() => {
-        scheduled = false;
-        updateSearchNav(hiddenLabels, settings);
-      });
+  let scheduled = false;
+  const observer = new MutationObserver(() => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      update(settings);
     });
+  });
 
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
-
-    updateSearchNav(hiddenLabels, settings);
-  }
-
-  if (document.documentElement) {
-    start();
-  } else {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  }
-})();
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributeFilter
+  });
+  update(settings);
+}
