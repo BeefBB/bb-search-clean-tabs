@@ -10,6 +10,7 @@ const tabOptions = {
   maps: { label: "地圖", aliases: ["地图", "Map", "Maps"], movable: true },
   news: { label: "新聞", aliases: ["新闻", "News"] },
   shopping: { label: "購物", aliases: ["购物", "Shopping"], movable: true },
+  forums: { label: "論壇", aliases: ["论坛", "Forums"], movable: true },
   flights: { label: "航班", aliases: ["Flight", "Flights"], movable: true },
   books: { label: "書籍", aliases: ["图书", "书籍", "Books"], movable: true },
   tools: { label: "工具", aliases: ["Tools"], movable: true, mode: "move" }

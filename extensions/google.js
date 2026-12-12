@@ -2,8 +2,8 @@
   "use strict";
 
   const tabByUdm = {
-    2: "images", 7: "videos", 14: "web", 28: "shopping", 36: "books", 39: "shortVideos", 50: "ai",
-    vids: "videos", short_vids: "shortVideos", web: "web", books: "books"
+    2: "images", 7: "videos", 14: "web", 18: "forums", 28: "shopping", 36: "books", 39: "shortVideos", 50: "ai",
+    vids: "videos", short_vids: "shortVideos", web: "web", forums: "forums", books: "books"
   };
   const tabByTbm = {
     isch: "images", vid: "videos", shop: "shopping", nws: "news", bks: "books", flm: "flights"
