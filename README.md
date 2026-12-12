@@ -14,6 +14,6 @@ Edge / Chrome Manifest V3 擴充功能:\
 
 - `manifest.json`: 只在 Bing 網站載入擴充功能
 - `content.css`: 使用已知的 Bing 導覽列 ID 直接隱藏常見分頁
-- `content.js`: 依照分頁文字補足其他項目, 移動航班與工具並處理動態更新
+- `content.js`: 依照分頁文字補足其他項目, 將指定分頁移出 "更多" 並處理動態更新
 - `popup.html` / `popup.css` / `popup.js`: 工具列設定面板
 - `settings.js`: 面板和搜尋結果頁共用的預設設定

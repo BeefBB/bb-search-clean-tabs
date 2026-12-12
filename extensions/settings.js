@@ -6,8 +6,10 @@ const defaultSettings = Object.freeze({
   hideVideos: true,
   hideMaps: true,
   hideNews: true,
+  hideShopping: true,
   hideFlights: true,
   hideTools: false,
+  moveShopping: false,
   moveFlights: false,
   moveTools: true
 });

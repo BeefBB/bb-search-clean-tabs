@@ -4,11 +4,12 @@
   // 文字比對作為備援
   const labelsByOption = {
     hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
-    hideWeb: ["web", "網頁", "网页"],
+    hideWeb: ["web", "網頁", "网页", "webmode", "網頁模式", "网页模式"],
     hideImages: ["圖片", "图片", "image", "images"],
     hideVideos: ["影片", "視頻", "视频", "video", "videos"],
     hideMaps: ["地圖", "地图", "map", "maps"],
     hideNews: ["新聞", "新闻", "news"],
+    hideShopping: ["購物", "购物", "shopping"],
     hideFlights: ["航班", "flight", "flights"],
     hideTools: ["工具", "tools"]
   };
@@ -25,6 +26,9 @@
         if (!hiddenLabels.has(label)) continue;
 
         const item = link.closest("li");
+        // "全部" 有時也會顯示為 "Web"
+        if (item?.id === "b-scopeListItem-web") continue;
+
         const target = item && item !== menu ? item : link;
         target.style.setProperty("display", "none", "important");
       }
@@ -37,6 +41,9 @@
         const images = list.querySelector(":scope > #b-scopeListItem-images");
         list.insertBefore(tools, images ? images.nextElementSibling : menu);
       }
+
+      const shopping = settings.moveShopping && !settings.hideShopping && menu.querySelector("#b-scopeListItem-shop");
+      if (shopping) list.insertBefore(shopping, list.querySelector(":scope > #b-scopeListItem-flights") ?? menu);
 
       const flights = settings.moveFlights && !settings.hideFlights && menu.querySelector("#b-scopeListItem-flights");
       if (flights) list.insertBefore(flights, menu);

@@ -1,19 +1,29 @@
 /* 啟用後直接透過 Bing 的分頁 ID 隱藏 */
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideAi"]) :is(#b-scopeListItem-copilotsearch, #b-scopeListItem-conv),
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideWeb"]) #b-scopeListItem-webscope,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideImages"]) #b-scopeListItem-images,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideVideos"]) #b-scopeListItem-video,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideMaps"]) #b-scopeListItem-local,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideNews"]) #b-scopeListItem-news,
+:root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideShopping"]) #b-scopeListItem-shop,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideFlights"]) #b-scopeListItem-flights,
 :root[data-bb-disabled-options]:not([data-bb-disabled-options~="hideTools"]) #scope_tools_wrapper {
   display: none !important;
 }
 
-:root[data-bb-disabled-options]:not([data-bb-disabled-options~="moveTools"], [data-bb-disabled-options~="hideFlights"])
-  :is(#b-scopeList, nav.b_scopebar > ul):has(> #scope_tools_wrapper:not(.b_hide)) > #b-scopeListItem-menu,
-:root[data-bb-disabled-options~="hideFlights"]:not([data-bb-disabled-options~="moveFlights"])
-  :is(#b-scopeList, nav.b_scopebar > ul):has(> #b-scopeListItem-flights:not(.b_hide)) > #b-scopeListItem-menu:not(
-    :root[data-bb-disabled-options~="hideTools"] :has(#scope_tools_wrapper:not(.b_hide))
-  ) {
+:is(
+  :root[data-bb-disabled-options]:not([data-bb-disabled-options~="moveTools"], [data-bb-disabled-options~="hideFlights"])
+    :is(#b-scopeList, nav.b_scopebar > ul):has(> #scope_tools_wrapper:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideShopping"]:not([data-bb-disabled-options~="moveShopping"])
+    :is(#b-scopeList, nav.b_scopebar > ul):has(> #b-scopeListItem-shop:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideFlights"]:not([data-bb-disabled-options~="moveFlights"])
+    :is(#b-scopeList, nav.b_scopebar > ul):has(> #b-scopeListItem-flights:not(.b_hide))
+) > #b-scopeListItem-menu:not(
+  :root[data-bb-disabled-options~="hideTools"] :has(#scope_tools_wrapper:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideFlights"] :has(#b-scopeListItem-flights:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideShopping"] :has(#b-scopeListItem-shop:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideNews"] :has(#b-scopeListItem-news:not(.b_hide)),
+  :root[data-bb-disabled-options~="hideWeb"] :has(#b-scopeListItem-webscope:not(.b_hide))
+) {
   display: none !important;
 }
