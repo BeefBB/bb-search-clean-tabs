@@ -46,7 +46,12 @@ function applyTabs(settings, more, mainTabs, menuTabs) {
 }
 
 async function startSearchNav(attributeFilter, update) {
-  const settings = await chrome.storage.local.get(defaultSettings).catch(() => defaultSettings);
+  let settings;
+  try {
+    settings = await chrome.storage.local.get(defaultSettings);
+  } catch {
+    return;
+  }
   if (!settings.enabled) return;
 
   let scheduled = false;
