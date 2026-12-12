@@ -35,18 +35,19 @@
 
       if (!menu) continue;
 
-      // 搬移原有節點, 保留 Bing 綁定的點擊事件
-      const tools = settings.moveTools && menu.querySelector("#scope_tools_wrapper");
-      if (tools) {
-        const images = list.querySelector(":scope > #b-scopeListItem-images");
-        list.insertBefore(tools, images ? images.nextElementSibling : menu);
+      const tabs = [
+        settings.moveShopping && list.querySelector("#b-scopeListItem-shop"),
+        settings.moveFlights && list.querySelector("#b-scopeListItem-flights"),
+        settings.moveTools && list.querySelector("#scope_tools_wrapper")
+      ];
+
+      // 從 "更多" 往前排, 讓分批載入的分頁也能維持順序
+      let next = menu;
+      for (const tab of tabs.reverse()) {
+        if (!tab) continue;
+        if (menu.contains(tab)) list.insertBefore(tab, next);
+        if (tab.nextElementSibling === next) next = tab;
       }
-
-      const shopping = settings.moveShopping && !settings.hideShopping && menu.querySelector("#b-scopeListItem-shop");
-      if (shopping) list.insertBefore(shopping, list.querySelector(":scope > #b-scopeListItem-flights") ?? menu);
-
-      const flights = settings.moveFlights && !settings.hideFlights && menu.querySelector("#b-scopeListItem-flights");
-      if (flights) list.insertBefore(flights, menu);
     }
   }
 
