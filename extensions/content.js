@@ -4,6 +4,7 @@
   // 文字比對作為備援
   const labelsByOption = {
     hideAi: ["ai模式", "aimode", "copilot", "copilotsearch"],
+    hideWeb: ["web", "網頁", "网页"],
     hideImages: ["圖片", "图片", "image", "images"],
     hideVideos: ["影片", "視頻", "视频", "video", "videos"],
     hideMaps: ["地圖", "地图", "map", "maps"],

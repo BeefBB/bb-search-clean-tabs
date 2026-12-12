@@ -1,6 +1,7 @@
 const defaultSettings = Object.freeze({
   enabled: true,
   hideAi: true,
+  hideWeb: true,
   hideImages: false,
   hideVideos: true,
   hideMaps: true,
